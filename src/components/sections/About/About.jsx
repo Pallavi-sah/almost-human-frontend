@@ -1,7 +1,9 @@
 import Reveal from '../../ui/Reveal'
+import AboutScene from './AboutScene'
+import useMediaQuery from '../../../hooks/useMediaQuery'
 import { cities, team } from '../../../data/about'
 
-export default function About() {
+function AboutStatic() {
   return (
     <section id="about" className="relative z-[5] overflow-hidden bg-white text-charcoal">
       <div className="mx-auto px-5 pb-20 pt-16 desk:px-0 desk:pb-[7em] desk:pt-[9em]">
@@ -38,7 +40,7 @@ export default function About() {
         </div>
 
         <Reveal className="relative mx-auto mt-14 flex flex-wrap justify-center gap-2 desk:mt-[3em] desk:max-w-[60em] desk:gap-[0.75em]">
-          {cities.map((c) => (
+          {cities.map(([c]) => (
             <span key={c} className="t bg-ink px-3 py-3 text-xs uppercase leading-3 text-white">
               {c}
             </span>
@@ -47,4 +49,9 @@ export default function About() {
       </div>
     </section>
   )
+}
+
+export default function About() {
+  const isDesktop = useMediaQuery('(min-width: 73.8125rem)')
+  return isDesktop ? <AboutScene /> : <AboutStatic />
 }
