@@ -1,5 +1,7 @@
 import Reveal from '../../ui/Reveal'
 import { approachCards, toolIcons } from '../../../data/approach'
+import ApproachScene from './ApproachScene'
+import useMediaQuery from '../../../hooks/useMediaQuery'
 
 function ToolsMarquee() {
   const set = (
@@ -23,7 +25,7 @@ function ToolsMarquee() {
 }
 
 /** Four cards that stack on top of each other as the page scrolls past them. */
-export default function Approach() {
+function ApproachStatic() {
   return (
     <section id="approach" className="relative z-[3] bg-ink text-white">
       <div className="mx-auto px-5 pb-16 pt-16 desk:px-0 desk:pt-[9.375em]">
@@ -62,4 +64,9 @@ export default function Approach() {
       </div>
     </section>
   )
+}
+
+export default function Approach() {
+  const isDesktop = useMediaQuery('(min-width: 73.8125rem)')
+  return isDesktop ? <ApproachScene /> : <ApproachStatic />
 }
