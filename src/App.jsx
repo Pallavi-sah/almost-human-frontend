@@ -1,0 +1,33 @@
+import Navbar from './components/layout/Navbar'
+import Footer from './components/layout/Footer'
+import Hero from './components/sections/Hero/Hero'
+import Services from './components/sections/Services/Services'
+import Paths from './components/sections/Paths/Paths'
+import Approach from './components/sections/Approach/Approach'
+import Lifecycle from './components/sections/Lifecycle/Lifecycle'
+import About from './components/sections/About/About'
+import Pricing from './components/sections/Pricing/Pricing'
+import Faq from './components/sections/Faq/Faq'
+import CtaBanner from './components/sections/Closing/CtaBanner'
+import BriefModal from './components/sections/Closing/BriefModal'
+
+export default function App() {
+  return (
+    <div className="desk-scale">
+      <Navbar />
+      <main>
+        <Hero />
+        <Services />
+        <Paths />
+        <Approach />
+        <Lifecycle />
+        <About />
+        <Pricing />
+        <Faq />
+        <CtaBanner />
+      </main>
+      <Footer />
+      <BriefModal />
+    </div>
+  )
+}

@@ -1,0 +1,183 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource/geist-mono/400.css';
+@import '@fontsource/geist-mono/600.css';
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/newsreader';
+
+@theme {
+  --color-ink: #141414;
+  --color-charcoal: #212121;
+  --color-slate: #383838;
+  --color-page: #f5f5f7;
+  --color-line: #e4e4e4;
+
+  --font-display: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-text: 'Geist Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-label: 'Geist Mono', ui-monospace, monospace;
+  --font-editorial: 'Newsreader Variable', Georgia, serif;
+
+  /* the reference switches to its desktop layout above 1180px */
+  --breakpoint-desk: 73.8125rem;
+
+  --ease-out-soft: cubic-bezier(0.22, 0.7, 0.2, 1);
+  --ease-roll: cubic-bezier(0.7, 0, 0.2, 1);
+
+  --animate-live-core: live-core 2.4s ease-in-out infinite;
+  --animate-live-ring: live-ring 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background: var(--color-page);
+    color: var(--color-charcoal);
+    font-family: var(--font-text);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  button {
+    font: inherit;
+    cursor: pointer;
+  }
+}
+
+/* The desktop layout is drawn on a 1440 x 912 design grid and scaled uniformly,
+   so 1em inside .desk-scale equals 16 design pixels on a 1440 x 912 window. */
+@utility desk-scale {
+  @media (min-width: 73.8125rem) {
+    font-size: min(1.1111vw, 1.7544vh);
+  }
+}
+
+/* Trims the half-leading above and below the text so boxes hug the glyphs, as in the reference. */
+@utility t {
+  text-box: trim-both cap alphabetic;
+}
+
+/* Button label that rolls up on hover; the copy is duplicated with a text-shadow. */
+@utility roll {
+  overflow: hidden;
+  & .roll-t {
+    display: inline-block;
+    text-shadow: 0 2.6em currentColor;
+    transition: transform 0.5s var(--ease-roll);
+  }
+  &:hover .roll-t {
+    transform: translateY(-2.6em);
+  }
+}
+
+@keyframes live-core {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.88);
+  }
+}
+
+@keyframes live-ring {
+  0% {
+    transform: scale(0.35);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Terminal syntax colours (Catppuccin Mocha) for the services section. */
+.sv2-code .t {
+  text-box: normal;
+}
+.sv2-code .cl {
+  display: flex;
+  align-items: flex-start;
+  height: var(--clh);
+}
+.sv2-code .cl-i {
+  display: block;
+  flex: none;
+  width: calc(var(--n, 0) * 1ch);
+  overflow: hidden;
+  height: var(--clh);
+}
+.sv2-code .cur {
+  display: none;
+  flex: none;
+  width: 1ch;
+  height: var(--clh);
+  background: #b4befe;
+}
+.sv2-code .cur.on {
+  display: block;
+  animation: cursor-blink 1.05s steps(1) infinite;
+}
+.sv2-code .gl {
+  display: inline-block;
+  width: 1ch;
+  text-align: center;
+  font-weight: 400;
+}
+.sv2-code .g,
+.sv2-code .s {
+  color: #a6e3a1;
+}
+.sv2-code .b {
+  color: #89b4fa;
+}
+.sv2-code .p {
+  color: #fab387;
+}
+.sv2-code .y {
+  color: #f9e2af;
+}
+.sv2-code .m {
+  color: #cba6f7;
+}
+.sv2-code .t {
+  color: #94e2d5;
+}
+.sv2-code .d {
+  color: #6c7086;
+}
+.sv2-code .k {
+  color: #89dceb;
+}
+.sv2-code .x {
+  color: #cdd6f4;
+}
+.sv2-code .c {
+  color: #6c7086;
+  font-style: italic;
+}
+.sv2-code .bd {
+  font-weight: 600;
+}
+.sv2-code .ok {
+  background: #a6e3a1;
+  color: #212121;
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
