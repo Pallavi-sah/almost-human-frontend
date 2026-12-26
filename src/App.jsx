@@ -8,7 +8,7 @@ import Lifecycle from './components/sections/Lifecycle/Lifecycle'
 import About from './components/sections/About/About'
 import Pricing from './components/sections/Pricing/Pricing'
 import Faq from './components/sections/Faq/Faq'
-import CtaBanner from './components/sections/Closing/CtaBanner'
+import Banner from './components/sections/Closing/Banner'
 import BriefModal from './components/sections/Closing/BriefModal'
 
 export default function App() {
@@ -24,7 +24,7 @@ export default function App() {
         <About />
         <Pricing />
         <Faq />
-        <CtaBanner />
+        <Banner />
       </main>
       <Footer />
       <BriefModal />

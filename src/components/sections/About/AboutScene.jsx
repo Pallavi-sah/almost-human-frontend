@@ -278,7 +278,7 @@ export default function AboutScene() {
     <section
       ref={secRef}
       id="about"
-      className="relative z-[5] h-[calc(57.25em_+_87.5em_+_max(46em,100vh-3.5em)_*_2.5)] bg-white text-charcoal shadow-[0_-40px_100px_rgba(0,0,0,.14)]"
+      className="relative z-[5] h-[calc(57.25em_+_87.5em_+_max(46em,100vh-3.5em)_*_2.5)] bg-white text-charcoal shadow-[0_-40px_100px_rgba(0,0,0,.14)] desk:-mt-[max(46em,calc(100vh-3.5em))]"
     >
       <div ref={stageRef} className="sticky top-[min(3.5em,calc(100vh-57.25em))] h-[57.25em] overflow-hidden bg-white">
         <div ref={worldRef} className="absolute left-[calc(50%-720px)] top-0 h-[916px] w-[1440px] origin-top will-change-transform">

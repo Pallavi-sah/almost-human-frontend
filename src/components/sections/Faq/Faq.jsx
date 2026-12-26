@@ -6,7 +6,7 @@ import Pill from '../../ui/Pill'
 export default function Faq() {
   const [open, setOpen] = useState(null)
   return (
-    <section id="faq" className="relative z-[6] bg-white text-charcoal">
+    <section id="faq" className="relative z-[7] bg-white text-charcoal shadow-[0_-40px_100px_rgba(0,0,0,.14)] desk:flex desk:min-h-[max(46em,calc(100vh-3.5em))] desk:items-center">
       <div className="mx-auto grid gap-9 px-5 py-16 desk:grid-cols-[32.5em_1fr] desk:items-start desk:gap-[5em] desk:px-[5em] desk:py-[8em]">
         <div className="desk:sticky desk:top-[9em]">
           <h2 className="m-0 font-display text-[2rem] font-semibold uppercase leading-[1.2] tracking-[0.02em] [font-stretch:125%] desk:text-[2.625em] desk:leading-[1.1429em]">

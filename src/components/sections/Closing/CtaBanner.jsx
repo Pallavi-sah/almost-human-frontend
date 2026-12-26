@@ -1,6 +1,6 @@
 import Reveal from '../../ui/Reveal'
 
-export default function CtaBanner() {
+export function CtaBannerStatic() {
   return (
     <section className="relative z-[3] flex min-h-[40em] items-center justify-center overflow-hidden bg-ink px-5 py-24 text-white desk:min-h-[calc(100vh-3.5em)]">
       <img
