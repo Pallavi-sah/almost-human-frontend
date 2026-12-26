@@ -187,3 +187,66 @@
     stroke-dashoffset: -8;
   }
 }
+
+/* Terminal panels of the lifecycle scene; the colours come from the theme variables set on each <pre>. */
+.tc {
+  font-variant-ligatures: none;
+  pointer-events: none;
+  user-select: none;
+}
+.tc .gl {
+  display: inline-block;
+  width: 1ch;
+  text-align: center;
+  font-weight: 400;
+}
+.tc .k {
+  color: var(--mauve);
+  font-weight: 600;
+}
+.tc .n {
+  color: var(--peach);
+}
+.tc .b {
+  color: var(--blue);
+}
+.tc .y {
+  color: var(--yellow);
+}
+.tc .g {
+  color: var(--green);
+}
+.tc .G {
+  color: var(--green);
+  font-weight: 600;
+}
+.tc .q {
+  color: var(--teal);
+}
+.tc .d {
+  color: var(--sub);
+}
+.tc .c {
+  color: var(--ov);
+  font-style: italic;
+}
+.tc .o {
+  color: var(--ov);
+}
+.tc .f {
+  color: var(--flag);
+}
+.tc .s {
+  color: var(--sky);
+}
+.tc .w {
+  color: var(--tx);
+  font-weight: 600;
+}
+.tc .cur {
+  display: inline-block;
+  width: 1ch;
+  height: 1.25em;
+  vertical-align: -0.25em;
+  background: var(--cur);
+}

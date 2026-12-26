@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { stages } from '../../../data/lifecycle'
 import Reveal from '../../ui/Reveal'
+import LifecycleScene from './LifecycleScene'
+import useMediaQuery from '../../../hooks/useMediaQuery'
 
 const pad = (n) => String(n + 1).padStart(2, '0')
 
 /** Left column pins the headline and stage index; the eight stage panels scroll past on the right. */
-export default function Lifecycle() {
+function LifecycleStatic() {
   const [active, setActive] = useState(0)
   const refs = useRef([])
 
@@ -91,4 +93,9 @@ export default function Lifecycle() {
       </div>
     </section>
   )
+}
+
+export default function Lifecycle() {
+  const isDesktop = useMediaQuery('(min-width: 73.8125rem)')
+  return isDesktop ? <LifecycleScene /> : <LifecycleStatic />
 }
