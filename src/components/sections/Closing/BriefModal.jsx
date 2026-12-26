@@ -35,9 +35,12 @@ export default function BriefModal() {
       setOpen(true)
     }
     const onKey = (e) => e.key === 'Escape' && setOpen(false)
+    const onOpen = () => setOpen(true)
     document.addEventListener('click', onClick)
     document.addEventListener('keydown', onKey)
+    document.addEventListener('open-brief', onOpen)
     return () => {
+      document.removeEventListener('open-brief', onOpen)
       document.removeEventListener('click', onClick)
       document.removeEventListener('keydown', onKey)
     }

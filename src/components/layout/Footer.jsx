@@ -37,7 +37,7 @@ export default function Footer() {
           <a href="#brief" className={`${link} desk:flex-[0_0_20%]`}>
             <span className="t">Contact</span>
           </a>
-          <a href="#brief" className={`${link} desk:flex-[0_0_20%]`}>
+          <a href="#match" className={`${link} desk:flex-[0_0_20%]`}>
             <span className="t">Are we a match?</span>
           </a>
           <a href="https://www.linkedin.com/company/almost-human-tech/home" target="_blank" rel="noopener" className={`${link} desk:flex-[0_0_20%]`}>

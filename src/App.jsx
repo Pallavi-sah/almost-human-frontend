@@ -10,6 +10,7 @@ import Pricing from './components/sections/Pricing/Pricing'
 import Faq from './components/sections/Faq/Faq'
 import Banner from './components/sections/Closing/Banner'
 import BriefModal from './components/sections/Closing/BriefModal'
+import MatchModal from './components/sections/Closing/MatchModal'
 
 export default function App() {
   return (
@@ -28,6 +29,7 @@ export default function App() {
       </main>
       <Footer />
       <BriefModal />
+      <MatchModal />
     </div>
   )
 }
