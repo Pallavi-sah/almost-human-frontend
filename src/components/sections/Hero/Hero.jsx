@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import HeroShowcase from './HeroShowcase'
 import HeroStats from './HeroStats'
 import ClientLogos from './ClientLogos'
-import Pill from '../../ui/Pill'
+import Button from '../../ui/Button'
 import LiveDot from '../../ui/LiveDot'
 import Reveal from '../../ui/Reveal'
 import useIsDesktop from '../../../hooks/useIsDesktop'
@@ -49,7 +49,8 @@ export default function Hero() {
         </Reveal>
         <Reveal delay={0.25} className="flex flex-col items-stretch gap-[18px] desk:items-start desk:gap-[1em]">
           <div className="flex w-full flex-wrap items-center gap-3 desk:w-auto desk:gap-[1em]">
-            <Pill
+            <Button
+              size="hero"
               variant="light"
               href={CALL_URL}
               target="_blank"
@@ -59,10 +60,10 @@ export default function Hero() {
               className="h-[60px] px-7 [--pill-gap:0.625em] desk:h-[4em] desk:px-[1.5em] desk:pl-[1em]"
             >
               Book a free 30-min call
-            </Pill>
-            <Pill variant="light" href="#brief" className="h-[60px] px-7 desk:h-[4em] desk:px-[1.5em]">
+            </Button>
+            <Button size="hero" variant="light" href="#brief" className="h-[60px] px-7 desk:h-[4em] desk:px-[1.5em]">
               Send a brief
-            </Pill>
+            </Button>
           </div>
           <a
             href="#match"

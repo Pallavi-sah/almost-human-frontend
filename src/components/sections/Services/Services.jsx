@@ -3,9 +3,10 @@ import FlipCard from './FlipCard'
 import ServicesStatic from './ServicesStatic'
 import terminalHtml from '../../../data/terminalHtml'
 import { flowWords, serviceImages, services } from '../../../data/services'
-import useIsDesktop from '../../../hooks/useIsDesktop'
 import { clamp, easeInOutCubic, easeOutCubic, easeSine, smootherstep } from '../../../lib/math'
 import { getDesignScale } from '../../../lib/designScale'
+import { createScrollLoop } from '../../../lib/scrollLoop'
+import Adaptive from '../../ui/Adaptive'
 
 const N = services.length // number of services
 const DW = 1 // extra step the code and card stay
@@ -95,7 +96,6 @@ function ServicesScene() {
     let roll = 0
     let cur = 0
     let target = 0
-    let raf = 0
     let last = 0
 
     const render = (ps, u) => {
@@ -216,7 +216,6 @@ function ServicesScene() {
     }
 
     const frame = (now) => {
-      raf = 0
       const dt = Math.min(0.05, (now - (last || now)) / 1000)
       last = now
       const u = getDesignScale()
@@ -231,20 +230,14 @@ function ServicesScene() {
       cur += (target - cur) * (1 - Math.exp(-dt * 9))
       if (Math.abs(target - cur) < 0.0004) cur = target
       render(cur, u)
-      if (cur !== target || entry !== wantIn) raf = requestAnimationFrame(frame)
-      else last = 0
+      if (cur !== target || entry !== wantIn) return true
+      last = 0
+      return false
     }
-    const kick = () => {
-      if (!raf) raf = requestAnimationFrame(frame)
-    }
-    window.addEventListener('scroll', kick, { passive: true })
-    window.addEventListener('resize', kick)
-    kick()
+    const loop = createScrollLoop(frame)
 
     return () => {
-      window.removeEventListener('scroll', kick)
-      window.removeEventListener('resize', kick)
-      cancelAnimationFrame(raf)
+      loop.stop()
       root.style.removeProperty('--par')
     }
   }, [])
@@ -375,6 +368,5 @@ function ServicesScene() {
 }
 
 export default function Services() {
-  const isDesktop = useIsDesktop()
-  return isDesktop ? <ServicesScene /> : <ServicesStatic />
+  return <Adaptive Desktop={ServicesScene} Mobile={ServicesStatic} />
 }

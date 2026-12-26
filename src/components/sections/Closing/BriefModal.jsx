@@ -1,4 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useState } from 'react'
+import Button from '../../ui/Button'
+import ModalShell from '../../ui/ModalShell'
+import useAnchorTrigger from '../../../hooks/useAnchorTrigger'
+import Eyebrow from '../../ui/Eyebrow'
 
 const companyTypes = ['Startup', 'Scaleup', 'Small or medium business', 'Enterprise', 'Public institution or research']
 const needs = ['Strategic design', 'Software development', 'Leadership & delivery', 'Business consulting', 'Not sure yet']
@@ -27,36 +31,13 @@ export default function BriefModal() {
   const [open, setOpen] = useState(false)
   const [sent, setSent] = useState(null)
 
-  useEffect(() => {
-    const onClick = (e) => {
-      const a = e.target.closest('a[href="#brief"]')
-      if (!a) return
-      e.preventDefault()
-      setOpen(true)
-    }
-    const onKey = (e) => e.key === 'Escape' && setOpen(false)
-    const onOpen = () => setOpen(true)
-    document.addEventListener('click', onClick)
-    document.addEventListener('keydown', onKey)
-    document.addEventListener('open-brief', onOpen)
-    return () => {
-      document.removeEventListener('open-brief', onOpen)
-      document.removeEventListener('click', onClick)
-      document.removeEventListener('keydown', onKey)
-    }
-  }, [])
+  const openForm = useCallback(() => setOpen(true), [])
+  useAnchorTrigger('#brief', openForm, 'open-brief')
 
-  useEffect(() => {
-    document.documentElement.style.overflow = open ? 'hidden' : ''
-    return () => {
-      document.documentElement.style.overflow = ''
-    }
-  }, [open])
-
-  const close = () => {
+  const close = useCallback(() => {
     setOpen(false)
     setSent(null)
-  }
+  }, [])
 
   const submit = (e) => {
     e.preventDefault()
@@ -65,17 +46,11 @@ export default function BriefModal() {
   }
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="brief-title"
-      aria-hidden={!open}
-      className={`fixed inset-0 z-[100] flex flex-col overflow-y-auto bg-page transition-opacity duration-300 desk:flex-row desk:overflow-hidden ${open ? 'visible opacity-100' : 'invisible opacity-0'}`}
-    >
+    <ModalShell open={open} onClose={close} labelledBy="brief-title" className="z-[100] bg-page desk:flex-row desk:overflow-hidden">
       <div className="flex flex-none flex-col justify-between bg-ink p-6 text-white desk:w-1/2 desk:p-12">
         <img src="/assets/footer/logo.svg" alt="Almost Human" width="132.878" height="40" className="h-10 w-[132.878px]" />
         <div className="py-12">
-          <p className="t m-0 font-label text-sm uppercase">[ Contact ]</p>
+          <Eyebrow>[ Contact ]</Eyebrow>
           <h2 id="brief-title" className="m-0 mt-6 font-editorial text-[40px] font-extralight leading-[1.1] desk:text-[3.5rem]">
             Tell us what you want to make.
           </h2>
@@ -124,9 +99,7 @@ export default function BriefModal() {
               <span>I accept the Terms &amp; conditions and the Privacy policy. *</span>
             </label>
             <div className="flex items-center gap-5">
-              <button type="submit" className="roll flex h-14 items-center gap-1 rounded-full border-0 bg-ink px-6 text-base font-medium text-white transition-colors hover:bg-slate">
-                <span className="roll-t t">Send brief</span>
-              </button>
+              <Button as="button" type="submit" size="lg">Send brief</Button>
               <span className="text-sm font-light text-charcoal/60">We reply within 24 hours.</span>
             </div>
           </form>
@@ -140,12 +113,12 @@ export default function BriefModal() {
               We reply within 24 hours, from one of the two founders. In the meantime, if it is urgent, book a call straight away.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="https://cal.com/magda-nadolna/30min" target="_blank" rel="noopener" className="flex h-14 items-center rounded-full bg-ink px-6 text-base font-medium text-white hover:bg-slate">Book an intro call</a>
-              <button type="button" onClick={close} className="h-14 rounded-full border border-line bg-white px-6 text-base font-medium hover:border-ink">Back to the site</button>
+              <Button size="lg" href="https://cal.com/magda-nadolna/30min" target="_blank" rel="noopener">Book an intro call</Button>
+              <Button as="button" type="button" size="lg" variant="ghost" onClick={close}>Back to the site</Button>
             </div>
           </div>
         )}
       </div>
-    </div>
+    </ModalShell>
   )
 }

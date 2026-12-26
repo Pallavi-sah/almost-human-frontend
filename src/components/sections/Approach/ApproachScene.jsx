@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { approachCards, toolIcons } from '../../../data/approach'
+import ToolsMarquee from './ToolsMarquee'
+import { approachCards } from '../../../data/approach'
 import { clamp01, smoothstep, smootherstep } from '../../../lib/math'
 import { getDesignScale } from '../../../lib/designScale'
+import { createScrollLoop } from '../../../lib/scrollLoop'
 
 const N = approachCards.length - 1
 const RUNWAY = 3600 // design px of scrolling
@@ -11,27 +13,6 @@ const shot = [
   'left-[53px] top-[272.5px] h-[267.5px] w-[840px]',
   'left-[53px] top-[257px] h-[283px] w-[840px]',
 ]
-
-function Tools() {
-  const set = (
-    <div className="flex flex-none [&>*]:mr-[45px] [&>*]:flex-none">
-      {toolIcons.map((src) => (
-        <img key={src} src={src} alt="" width="88" height="88" className="size-[99px]" />
-      ))}
-      <span className="grid size-[99px] place-items-center rounded-[22px] border-[1.375px] border-white/15">
-        <img src="/assets/approach/tool-8.svg" alt="" width="18.225" height="29.333" className="h-[33px] w-[20.5px]" />
-      </span>
-    </div>
-  )
-  return (
-    <div className="absolute inset-x-0 bottom-[138.88px] h-[99px] overflow-hidden" aria-hidden="true">
-      <div className="flex w-max animate-[marquee_32s_linear_infinite]">
-        {set}
-        {set}
-      </div>
-    </div>
-  )
-}
 
 /** Four cards that start as a slowly turning ring, open into a stack and then replace one another as you scroll. */
 export default function ApproachScene() {
@@ -48,12 +29,10 @@ export default function ApproachScene() {
     const cards = cardRefs.current
     let goal = 0
     let cur = -1
-    let raf = 0
     let last = 0
     let inView = true
 
     const frame = () => {
-      raf = 0
       const u = getDesignScale()
       const sr = sec.getBoundingClientRect()
       const tr = stage.getBoundingClientRect()
@@ -126,24 +105,17 @@ export default function ApproachScene() {
         dim.style.opacity = b < 1 ? (1 - b).toFixed(3) : '0'
         if (h && i > 0) h.style.opacity = (d >= 1 ? 0.12 : d > 0 ? 0.12 + 0.88 * (1 - d) : 1).toFixed(3)
       })
-      if (Math.abs(cur - goal) > 0.0005 || (cur < 1 && inView)) raf = requestAnimationFrame(frame)
+      return Math.abs(cur - goal) > 0.0005 || (cur < 1 && inView)
     }
-    const kick = () => {
-      if (!raf) raf = requestAnimationFrame(frame)
-    }
+    const loop = createScrollLoop(frame)
     const io = new IntersectionObserver((en) => {
       inView = en[0].isIntersecting
-      if (inView) kick()
+      if (inView) loop.kick()
     })
     io.observe(sec)
-    window.addEventListener('scroll', kick, { passive: true })
-    window.addEventListener('resize', kick)
-    kick()
     return () => {
-      cancelAnimationFrame(raf)
+      loop.stop()
       io.disconnect()
-      window.removeEventListener('scroll', kick)
-      window.removeEventListener('resize', kick)
     }
   }, [])
 
@@ -178,7 +150,7 @@ export default function ApproachScene() {
                 {card.copy}
               </p>
               {card.dark ? (
-                <Tools />
+                <ToolsMarquee className="bottom-[138.88px] [--tool:99px]" />
               ) : (
                 <img src={card.image} alt="" className={`absolute block max-w-none object-cover ${shot[i - 1]}`} />
               )}

@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import FlipCard from './FlipCard'
 import terminalHtml from '../../../data/terminalHtml'
 import { flowWords, services } from '../../../data/services'
+import Eyebrow from '../../ui/Eyebrow'
 
 /** Phone and tablet version: no pinned scene, just the finished terminal, the card, the headline and all four services stacked. */
 export default function ServicesStatic() {
@@ -23,7 +24,7 @@ export default function ServicesStatic() {
         dangerouslySetInnerHTML={{ __html: terminalHtml }}
       />
       <FlipCard className="relative z-[5] -mb-0 mx-5 mt-[-140px] mb-10 text-[0.8em]" />
-      <p className="t m-0 px-5 pt-12 font-label text-sm uppercase leading-4">[ What we can do for you ]</p>
+      <Eyebrow className="px-5 pt-12 leading-4">[ What we can do for you ]</Eyebrow>
       <div className="flex flex-wrap gap-x-2 gap-y-1 px-5 pb-9 pt-4 font-editorial text-[40px] font-extralight leading-[44px]">
         {flowWords.map((word, i) => (
           <span key={word} className="flex items-center gap-2">

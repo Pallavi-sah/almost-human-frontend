@@ -2,9 +2,9 @@ import { useEffect, useRef } from 'react'
 import briefCode from '../../../data/briefCode'
 import { clamp01, smoothstep } from '../../../lib/math'
 import { getDesignScale } from '../../../lib/designScale'
-
-const mocha =
-  '[--bg:#141414] [--tx:#cdd6f4] [--sub:#a6adc8] [--ov:#7f849c] [--mauve:#c3a6f2] [--peach:#fab387] [--blue:#89b4fa] [--yellow:#f9e2af] [--green:#a6e3a1] [--teal:#94e2d5] [--sky:#89dceb] [--flag:#f2cdcd] [--cur:#b4befe]'
+import { createScrollLoop } from '../../../lib/scrollLoop'
+import Button from '../../ui/Button'
+import TerminalPanel from '../../ui/TerminalPanel'
 
 /** "Send a brief" banner: the code strip, headline and button build up as the section scrolls in; the footer then slides over it. */
 export default function BriefBanner() {
@@ -16,9 +16,7 @@ export default function BriefBanner() {
   const dimRef = useRef(null)
 
   useEffect(() => {
-    let raf = 0
     const frame = () => {
-      raf = 0
       const stage = stageRef.current
       const u = getDesignScale()
       const nav = 56 * u
@@ -39,18 +37,9 @@ export default function BriefBanner() {
       const cover = smoothstep(kf)
       stage.style.transform = `translateY(${(cover * -64 * u).toFixed(1)}px) scale(${(1 - cover * 0.07).toFixed(4)})`
       dimRef.current.style.opacity = (cover * 0.5).toFixed(3)
+      return false
     }
-    const kick = () => {
-      if (!raf) raf = requestAnimationFrame(frame)
-    }
-    window.addEventListener('scroll', kick, { passive: true })
-    window.addEventListener('resize', kick)
-    kick()
-    return () => {
-      cancelAnimationFrame(raf)
-      window.removeEventListener('scroll', kick)
-      window.removeEventListener('resize', kick)
-    }
+    return createScrollLoop(frame).stop
   }, [])
 
   return (
@@ -59,9 +48,10 @@ export default function BriefBanner() {
         <div className="pointer-events-none absolute inset-0">
           <div ref={stripRef} aria-hidden="true" className="absolute inset-y-0 left-0 flex opacity-0 will-change-transform">
             <div className="relative box-border w-[14.3125em] flex-none overflow-hidden border-r border-slate bg-[#1a1d34]">
-              <pre
-                className={`tc absolute inset-0 m-0 box-border overflow-hidden whitespace-pre pl-[19px] pt-[16.5px] font-label [--tfs:11.42px] [--tlh:16.53px] [font-size:var(--tfs)] [line-height:var(--tlh)] bg-[var(--bg)] text-[var(--tx)] ${mocha}`}
-                dangerouslySetInnerHTML={{ __html: briefCode }}
+              <TerminalPanel
+                theme="mocha"
+                html={briefCode}
+                className="absolute inset-0 pl-[19px] pt-[16.5px] [--tfs:11.42px] [--tlh:16.53px]"
               />
             </div>
             <div className="relative w-[12.5em] flex-none overflow-hidden">
@@ -73,14 +63,16 @@ export default function BriefBanner() {
               <span className="t block">Less guessing. More building.</span>
               <span className="t block">Starting with your brief.</span>
             </h2>
-            <a
+            <Button
               ref={btnRef}
+              size="xl"
+              variant="outline"
               href="#brief"
-              className="roll pointer-events-auto inline-flex h-16 items-center justify-center gap-2 rounded-full border border-line bg-ink px-6 text-lg font-medium leading-6 text-white opacity-0 transition-colors duration-200 will-change-[transform,opacity] hover:bg-white hover:text-charcoal [&:hover_img]:invert"
+              icon="/assets/header/hero-arrow.svg"
+              className="pointer-events-auto opacity-0 will-change-[transform,opacity]"
             >
-              <span className="roll-t t">Send a brief</span>
-              <img src="/assets/header/hero-arrow.svg" alt="" width="16" height="16" className="size-4 transition-[filter] duration-200" />
-            </a>
+              Send a brief
+            </Button>
           </div>
         </div>
         <div ref={dimRef} className="pointer-events-none absolute inset-0 z-[9] bg-black opacity-0" />

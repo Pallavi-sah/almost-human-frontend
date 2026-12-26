@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { faqs } from '../../../data/faq'
 import { CALL_URL } from '../../../data/nav'
-import Pill from '../../ui/Pill'
+import Button from '../../ui/Button'
 
 export default function Faq() {
   const [open, setOpen] = useState(null)
@@ -17,9 +17,9 @@ export default function Faq() {
             Straight answers on cost, speed, ownership and how we work. Something missing? Ask us directly.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-6">
-            <Pill variant="dark" size="lg" href={CALL_URL} target="_blank" rel="noopener" className="!h-14">
+            <Button size="lg" href={CALL_URL} target="_blank" rel="noopener">
               Book a 30-min call
-            </Pill>
+            </Button>
             <a href="#brief" className="t border-b border-charcoal pb-0.5 text-base font-medium leading-6">
               Or send a brief
             </a>

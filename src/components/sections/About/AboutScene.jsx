@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { cities, team } from '../../../data/about'
 import { clamp01, smoothstep } from '../../../lib/math'
 import { getDesignScale } from '../../../lib/designScale'
+import TeamMember from './TeamMember'
 
 const W = 1168
 const H = 1099
@@ -287,19 +288,8 @@ export default function AboutScene() {
               Almost Human is two co-founders, plus a cooperative of senior specialists we’ve worked with for years. For every project we bring in exactly the people it needs, and every one of them is senior and hands-on. We work worldwide.
             </p>
             <div className="absolute left-[calc(50%-105px)] top-[324px] flex items-center gap-[50px]">
-              {team.map((p) => (
-                <div key={p.name} className="flex items-center gap-8">
-                  <span className="relative block size-16 flex-none overflow-hidden bg-line">
-                    <img src={p.photo} alt={p.name} className="size-full object-cover" />
-                  </span>
-                  <div className="flex flex-col gap-[18px] whitespace-nowrap text-ink">
-                    <span className="t font-editorial text-2xl font-extralight leading-6">{p.name}</span>
-                    <span className="flex items-start gap-6 text-sm">
-                      <span className="t uppercase leading-6">{`[ ${p.role} ]`}</span>
-                      <a href={p.href} target="_blank" rel="noopener" className="t leading-4 underline hover:opacity-60">LinkedIn ↗︎</a>
-                    </span>
-                  </div>
-                </div>
+              {team.map((member) => (
+                <TeamMember key={member.name} member={member} />
               ))}
             </div>
           </div>

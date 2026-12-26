@@ -1,8 +1,7 @@
 import BriefBanner from './BriefBanner'
 import { CtaBannerStatic } from './CtaBanner'
-import useIsDesktop from '../../../hooks/useIsDesktop'
+import Adaptive from '../../ui/Adaptive'
 
 export default function Banner() {
-  const isDesktop = useIsDesktop()
-  return isDesktop ? <BriefBanner /> : <CtaBannerStatic />
+  return <Adaptive Desktop={BriefBanner} Mobile={CtaBannerStatic} />
 }

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { paths } from '../../../data/approach'
 import { getDesignScale } from '../../../lib/designScale'
+import PathCard from './PathCard'
 
 const NS = 'http://www.w3.org/2000/svg'
 const R = 24
@@ -275,21 +276,13 @@ export default function PathsBoard() {
 
           <div className="absolute left-[113px] top-[403px] z-[2] flex w-[1214px] gap-[174px]">
             {paths.map((p, i) => (
-              <article
+              <PathCard
                 key={p.title}
-                className={`box-border flex w-[520px] flex-col items-center gap-[57px] bg-white px-10 pb-10 pt-12 text-center text-charcoal transition-[opacity,transform] duration-[1400ms] ease-out-soft ${shown ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
+                path={p}
+                className={`w-[520px] gap-[57px] px-10 pb-10 pt-12 transition-[opacity,transform] duration-[1400ms] ease-out-soft ${shown ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
+                titleClassName="whitespace-nowrap text-[48px] leading-7"
                 style={rise(0.35 + i * 0.15)}
-              >
-                <h3 className="t m-0 whitespace-nowrap font-editorial text-[48px] font-extralight leading-7">{p.title}</h3>
-                <p className="t m-0 text-xl font-light leading-8">{p.copy}</p>
-                <a
-                  href={p.href}
-                  className="roll group flex h-12 items-center justify-center gap-2 rounded-full border border-ink bg-ink px-4 text-base font-medium leading-6 text-white transition-colors duration-[250ms] hover:bg-slate"
-                >
-                  <span className="roll-t t">Learn more</span>
-                  <img src="/assets/tw/arrow.svg" alt="" width="16" height="16" className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </a>
-              </article>
+              />
             ))}
           </div>
 

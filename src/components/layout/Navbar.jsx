@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import MegaMenu from './MegaMenu'
-import Pill from '../ui/Pill'
+import Button from '../ui/Button'
 import LiveDot from '../ui/LiveDot'
 import useNavTone from '../../hooks/useNavTone'
 import useIsDesktop from '../../hooks/useIsDesktop'
 import { CALL_URL, industriesMenu, navItems, servicesMenu, solutionsMenu } from '../../data/nav'
+import useBodyScrollLock from '../../hooks/useBodyScrollLock'
 
 const menus = { services: servicesMenu, solutions: solutionsMenu, industries: industriesMenu }
 
@@ -15,13 +16,7 @@ export default function Navbar() {
   const [drawer, setDrawer] = useState(false)
   const [openMenu, setOpenMenu] = useState(null)
 
-  // lock page scroll while the mobile drawer is open; close it when the layout switches to desktop
-  useEffect(() => {
-    document.documentElement.style.overflow = drawer && !isDesktop ? 'hidden' : ''
-    return () => {
-      document.documentElement.style.overflow = ''
-    }
-  }, [drawer, isDesktop])
+  useBodyScrollLock(drawer && !isDesktop)
 
   useEffect(() => {
     if (isDesktop) {
@@ -126,8 +121,8 @@ export default function Navbar() {
         })}
 
         <div className="mx-5 mt-6 flex flex-col gap-3 desk:m-0 desk:ml-[0.25em] desk:flex-row desk:items-center desk:gap-[0.5em]">
-          <Pill
-            size="sm"
+          <Button
+            size="nav"
             variant={btnVariant}
             href={CALL_URL}
             target="_blank"
@@ -137,9 +132,9 @@ export default function Navbar() {
             className={`${btnCls} desk:pl-[0.5714em]`}
           >
             Book a 30-min call
-          </Pill>
-          <Pill
-            size="sm"
+          </Button>
+          <Button
+            size="nav"
             variant={btnVariant}
             href="#brief"
             onClick={closeDrawer}
@@ -147,7 +142,7 @@ export default function Navbar() {
             className={btnCls}
           >
             Send a brief
-          </Pill>
+          </Button>
         </div>
       </div>
     </nav>

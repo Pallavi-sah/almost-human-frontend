@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { codeFull, codeTall, ringDots, ringLabels, stagePanels } from '../../../data/lifecycleScene'
 import { clamp01, createFollower, smoothstep } from '../../../lib/math'
 import { getDesignScale } from '../../../lib/designScale'
+import { createScrollLoop } from '../../../lib/scrollLoop'
+import TerminalPanel from '../../ui/TerminalPanel'
 
 const REV = 2600 // design px of scrolling for the reveal, then one stage per STEP
 const STEP = 700
@@ -13,11 +15,6 @@ const RR = 173.7
 const norm = (a) => ((a + 540) % 360) - 180
 const lines = ['We work at every', 'stage, from a faint', 'signal to a product', 'people can’t do', 'without.']
 
-// terminal colour themes (Catppuccin) used by the two code panels
-const themes = {
-  macchiato: '[--bg:#1a1d34] [--tx:#cad3f5] [--sub:#a5adcb] [--ov:#8087a2] [--mauve:#c6a0f6] [--peach:#f5a97f] [--blue:#8aadf4] [--yellow:#eed49f] [--green:#a6da95] [--teal:#8bd5ca] [--sky:#91d7e3] [--flag:#f0c6c6] [--cur:#f4dbd6]',
-  latte: '[--bg:#f5f5f7] [--tx:#4c4f69] [--sub:#6c6f85] [--ov:#8c8fa1] [--mauve:#9358e0] [--peach:#fe640b] [--blue:#1e66f5] [--yellow:#df8e1d] [--green:#40a02b] [--teal:#179299] [--sky:#04a5e5] [--flag:#dd7878] [--cur:#4c4f69]',
-}
 
 /**
  * One pinned stage: the ring of eight stages slides to the centre while the dark panel grows over the screen,
@@ -65,7 +62,6 @@ export default function LifecycleScene() {
     let curSt = -1
     let w6 = 0
     let w6Start = 0
-    let raf = 0
     const follow6 = createFollower(9)
     const followSt = createFollower(9)
     const mixc = (t) => {
@@ -103,7 +99,6 @@ export default function LifecycleScene() {
     }
 
     const frame = () => {
-      raf = 0
       const u = getDesignScale()
       const sr = sec.getBoundingClientRect()
       const tr = stage.getBoundingClientRect()
@@ -149,19 +144,9 @@ export default function LifecycleScene() {
       circle.style.transform = `translate(${(e67 * -212.8).toFixed(2)}px, ${(g67 * 649).toFixed(2)}px) scale(${(1 + g67 * 0.989).toFixed(4)})`
       place(pe, g67)
 
-      if (cur !== tgt || curSt !== goalSt || (w6Start && w6 < 1)) raf = requestAnimationFrame(frame)
+      return cur !== tgt || curSt !== goalSt || (w6Start && w6 < 1)
     }
-    const kick = () => {
-      if (!raf) raf = requestAnimationFrame(frame)
-    }
-    window.addEventListener('scroll', kick, { passive: true })
-    window.addEventListener('resize', kick)
-    kick()
-    return () => {
-      cancelAnimationFrame(raf)
-      window.removeEventListener('scroll', kick)
-      window.removeEventListener('resize', kick)
-    }
+    return createScrollLoop(frame).stop
   }, [])
 
   const fade = (i) => ({ transitionDelay: `${0.9 + i * 0.275}s` })
@@ -193,14 +178,16 @@ export default function LifecycleScene() {
           </div>
 
           <div ref={codeRef} aria-hidden="true" className="absolute left-[1292px] top-0 h-[856px] w-[240px] overflow-hidden bg-[#1a1d34] will-change-transform">
-            <pre
+            <TerminalPanel
               ref={tallRef}
-              className={`tc absolute left-0 top-[-16px] m-0 box-border h-[872px] w-[180px] overflow-hidden whitespace-pre pl-[12.5px] pt-[13.5px] font-label [--tfs:9.35px] [--tlh:13.55px] [font-size:var(--tfs)] [line-height:var(--tlh)] bg-[var(--bg)] text-[var(--tx)] ${themes.latte}`}
-              dangerouslySetInnerHTML={{ __html: codeTall }}
+              theme="latte"
+              html={codeTall}
+              className="absolute left-0 top-[-16px] h-[872px] w-[180px] pl-[12.5px] pt-[13.5px] [--tfs:9.35px] [--tlh:13.55px]"
             />
-            <pre
-              className={`tc absolute left-0 top-[794px] m-0 box-border h-[397px] w-[421px] overflow-hidden whitespace-pre pl-[27.5px] pt-[29.6px] font-label [--tfs:10.19px] [--tlh:14.05px] [font-size:var(--tfs)] [line-height:var(--tlh)] bg-[var(--bg)] text-[var(--tx)] ${themes.macchiato}`}
-              dangerouslySetInnerHTML={{ __html: codeFull }}
+            <TerminalPanel
+              theme="macchiato"
+              html={codeFull}
+              className="absolute left-0 top-[794px] h-[397px] w-[421px] pl-[27.5px] pt-[29.6px] [--tfs:10.19px] [--tlh:14.05px]"
             />
           </div>
 

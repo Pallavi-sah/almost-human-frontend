@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { pricingGroups } from '../../../data/pricing'
 import Reveal from '../../ui/Reveal'
+import Button from '../../ui/Button'
+import Eyebrow from '../../ui/Eyebrow'
 
 function Group({ group }) {
   const [tab, setTab] = useState(0)
@@ -40,12 +42,7 @@ function Group({ group }) {
           <span className="t font-editorial text-[44px] font-extralight leading-none">{plan.price}</span>
           <span className="t text-sm text-charcoal/60">{group.unit}</span>
         </p>
-        <a
-          href="#brief"
-          className="roll rounded-full bg-ink px-6 py-3.5 text-sm font-medium text-white transition-colors duration-200 hover:bg-slate"
-        >
-          <span className="roll-t t">{plan.cta}</span>
-        </a>
+        <Button size="sm" href="#brief">{plan.cta}</Button>
       </div>
     </div>
   )
@@ -55,7 +52,7 @@ export default function Pricing() {
   return (
     <section id="pricing" className="relative z-[6] bg-page text-charcoal shadow-[0_-40px_100px_rgba(0,0,0,.14)] desk:-mt-[max(46em,calc(100vh-3.5em))]">
       <div className="mx-auto px-5 md:px-10 py-16 desk:px-[5em] desk:py-[7em]">
-        <p className="t m-0 font-label text-sm uppercase">[ Pricing ]</p>
+        <Eyebrow>[ Pricing ]</Eyebrow>
         <h2 className="m-0 mt-6 font-display text-[1.875rem] font-semibold uppercase leading-[1.2] tracking-[0.02em] [font-stretch:125%] desk:text-[2.25em]">
           <span className="t">Priced up front.</span>
         </h2>

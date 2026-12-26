@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import useBodyScrollLock from '../../hooks/useBodyScrollLock'
 
 // beats of the opening screen (ms): claim, claim, logo, then the screen wipes away
 const BEATS = [200, 1650, 3250]
@@ -11,16 +12,15 @@ export default function Intro() {
   const [pct, setPct] = useState(0)
   const [gone, setGone] = useState(() => sessionStorage.getItem('intro-seen') === '1')
   const [wipe, setWipe] = useState(false)
+  useBodyScrollLock(!gone)
 
   useEffect(() => {
     if (gone) return undefined
-    document.documentElement.style.overflow = 'hidden'
     const timers = BEATS.map((t, i) => setTimeout(() => setPhase(i), t))
     timers.push(setTimeout(() => setPhase(3), 3250 + 1100))
     timers.push(setTimeout(() => setWipe(true), END))
     timers.push(
       setTimeout(() => {
-        document.documentElement.style.overflow = ''
         try {
           sessionStorage.setItem('intro-seen', '1')
         } catch {
@@ -50,7 +50,6 @@ export default function Intro() {
     return () => {
       timers.forEach(clearTimeout)
       cancelAnimationFrame(raf)
-      document.documentElement.style.overflow = ''
     }
   }, [gone])
 
