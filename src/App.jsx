@@ -1,3 +1,4 @@
+import Intro from './components/layout/Intro'
 import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
 import Hero from './components/sections/Hero/Hero'
@@ -15,6 +16,7 @@ import MatchModal from './components/sections/Closing/MatchModal'
 export default function App() {
   return (
     <div className="desk-scale">
+      <Intro />
       <Navbar />
       <main>
         <Hero />
