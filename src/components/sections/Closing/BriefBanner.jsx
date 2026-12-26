@@ -1,11 +1,8 @@
 import { useEffect, useRef } from 'react'
 import briefCode from '../../../data/briefCode'
+import { clamp01, smoothstep } from '../../../lib/math'
+import { getDesignScale } from '../../../lib/designScale'
 
-const clamp01 = (v) => Math.min(1, Math.max(0, v))
-const sm = (p) => {
-  const c = clamp01(p)
-  return c * c * (3 - 2 * c)
-}
 const mocha =
   '[--bg:#141414] [--tx:#cdd6f4] [--sub:#a6adc8] [--ov:#7f849c] [--mauve:#c3a6f2] [--peach:#fab387] [--blue:#89b4fa] [--yellow:#f9e2af] [--green:#a6e3a1] [--teal:#94e2d5] [--sky:#89dceb] [--flag:#f2cdcd] [--cur:#b4befe]'
 
@@ -23,23 +20,23 @@ export default function BriefBanner() {
     const frame = () => {
       raf = 0
       const stage = stageRef.current
-      const u = parseFloat(getComputedStyle(document.querySelector('#root > div')).fontSize) / 16
+      const u = getDesignScale()
       const nav = 56 * u
       const bt = secRef.current.getBoundingClientRect().top
       const h = stage.getBoundingClientRect().height
       const foot = document.getElementById('contact').getBoundingClientRect().top
       const kb = clamp01(1 - (bt - nav) / h)
       const kf = clamp01(1 - (foot - nav) / h)
-      const b1 = sm((kb - 0.3) / 0.6)
-      const b2 = sm((kb - 0.5) / 0.5)
-      const b3 = sm((kb - 0.65) / 0.35)
+      const b1 = smoothstep((kb - 0.3) / 0.6)
+      const b2 = smoothstep((kb - 0.5) / 0.5)
+      const b3 = smoothstep((kb - 0.65) / 0.35)
       stripRef.current.style.transform = `translateY(${((1 - b1) * 100).toFixed(2)}%)`
       stripRef.current.style.opacity = Math.min(1, b1 * 3).toFixed(3)
       headRef.current.style.opacity = b2.toFixed(3)
       headRef.current.style.transform = `translateY(${((1 - b2) * 140).toFixed(1)}px)`
       btnRef.current.style.opacity = b3.toFixed(3)
       btnRef.current.style.transform = `translateY(${((1 - b3) * 80).toFixed(1)}px)`
-      const cover = sm(kf)
+      const cover = smoothstep(kf)
       stage.style.transform = `translateY(${(cover * -64 * u).toFixed(1)}px) scale(${(1 - cover * 0.07).toFixed(4)})`
       dimRef.current.style.opacity = (cover * 0.5).toFixed(3)
     }

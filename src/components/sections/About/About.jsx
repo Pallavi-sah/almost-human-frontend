@@ -1,12 +1,12 @@
 import Reveal from '../../ui/Reveal'
 import AboutScene from './AboutScene'
-import useMediaQuery from '../../../hooks/useMediaQuery'
+import useIsDesktop from '../../../hooks/useIsDesktop'
 import { cities, team } from '../../../data/about'
 
 function AboutStatic() {
   return (
     <section id="about" className="relative z-[5] overflow-hidden bg-white text-charcoal">
-      <div className="mx-auto px-5 pb-20 pt-16 desk:px-0 desk:pb-[7em] desk:pt-[9em]">
+      <div className="mx-auto px-5 md:px-10 pb-20 pt-16 desk:px-0 desk:pb-[7em] desk:pt-[9em]">
         <div className="desk:relative desk:mx-auto desk:h-[18em] desk:w-[90em]">
           <h2 className="m-0 font-editorial text-[44px] font-extralight leading-[1.1] desk:absolute desk:left-[calc(50%-40em)] desk:top-0 desk:whitespace-nowrap desk:text-[3.5em] desk:leading-[1.1429em]">
             <span className="t block">Small core team.</span>
@@ -52,6 +52,6 @@ function AboutStatic() {
 }
 
 export default function About() {
-  const isDesktop = useMediaQuery('(min-width: 73.8125rem)')
+  const isDesktop = useIsDesktop()
   return isDesktop ? <AboutScene /> : <AboutStatic />
 }

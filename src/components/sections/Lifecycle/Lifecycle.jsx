@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { stages } from '../../../data/lifecycle'
 import Reveal from '../../ui/Reveal'
 import LifecycleScene from './LifecycleScene'
-import useMediaQuery from '../../../hooks/useMediaQuery'
+import useIsDesktop from '../../../hooks/useIsDesktop'
 
 const pad = (n) => String(n + 1).padStart(2, '0')
 
@@ -28,7 +28,7 @@ function LifecycleStatic() {
 
   return (
     <section id="approach-lifecycle" className="relative z-[3] bg-white text-charcoal">
-      <div className="mx-auto grid gap-12 px-5 py-16 desk:grid-cols-[28.625em_1fr] desk:gap-[7.5em] desk:px-[5em] desk:py-[6.8em]">
+      <div className="mx-auto grid gap-12 px-5 md:px-10 py-16 desk:grid-cols-[28.625em_1fr] desk:gap-[7.5em] desk:px-[5em] desk:py-[6.8em]">
         <div className="desk:sticky desk:top-[10em] desk:self-start">
           <h2 className="m-0 font-editorial text-[40px] font-extralight leading-[44px] desk:text-[3.5em] desk:leading-[1.1429em]">
             <span className="t block">We work at every</span>
@@ -96,6 +96,6 @@ function LifecycleStatic() {
 }
 
 export default function Lifecycle() {
-  const isDesktop = useMediaQuery('(min-width: 73.8125rem)')
+  const isDesktop = useIsDesktop()
   return isDesktop ? <LifecycleScene /> : <LifecycleStatic />
 }

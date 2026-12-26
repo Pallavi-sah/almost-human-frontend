@@ -15,7 +15,7 @@ import MatchModal from './components/sections/Closing/MatchModal'
 
 export default function App() {
   return (
-    <div className="desk-scale">
+    <div className="desk-scale" data-design-root>
       <Intro />
       <Navbar />
       <main>

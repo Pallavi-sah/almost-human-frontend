@@ -5,14 +5,14 @@ import ClientLogos from './ClientLogos'
 import Pill from '../../ui/Pill'
 import LiveDot from '../../ui/LiveDot'
 import Reveal from '../../ui/Reveal'
-import useMediaQuery from '../../../hooks/useMediaQuery'
+import useIsDesktop from '../../../hooks/useIsDesktop'
 import { CALL_URL } from '../../../data/nav'
 
 const TITLE = 'Ship fast. Stay human.'
 
 export default function Hero() {
   const heroRef = useRef(null)
-  const isDesktop = useMediaQuery('(min-width: 73.8125rem)')
+  const isDesktop = useIsDesktop()
   const [titleIn, setTitleIn] = useState(false)
 
   useEffect(() => {
@@ -24,7 +24,7 @@ export default function Hero() {
     <header
       ref={heroRef}
       id="top"
-      className="relative flex flex-col overflow-hidden bg-ink px-5 pb-10 pt-7 text-white desk:sticky desk:top-[3.5em] desk:z-0 desk:block desk:h-[max(53.5em,calc(100vh-3.5em))] desk:p-0 desk:origin-top desk:[transform:translateY(calc(var(--par,0)*-4em))_scale(calc(1-var(--par,0)*0.07))] desk:will-change-transform"
+      className="relative flex flex-col overflow-hidden bg-ink px-5 md:px-10 pb-10 pt-7 text-white desk:sticky desk:top-[3.5em] desk:z-0 desk:block desk:h-[max(53.5em,calc(100vh-3.5em))] desk:p-0 desk:origin-top desk:[transform:translateY(calc(var(--par,0)*-4em))_scale(calc(1-var(--par,0)*0.07))] desk:will-change-transform"
     >
       <h1 className="order-1 mt-10 text-left font-display text-[1.875rem] font-semibold [font-stretch:125%] uppercase leading-[1.2] tracking-[0.03em] text-[#d9d9d9] desk:pointer-events-none desk:absolute desk:inset-x-[0.7143em] desk:top-[1.6786em] desk:z-[3] desk:m-0 desk:text-center desk:text-[3.5em] desk:leading-[1em] desk:tracking-[0.04em]">
         <span className="-my-[0.3em] block overflow-hidden py-[0.3em]">

@@ -1,15 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { approachCards, toolIcons } from '../../../data/approach'
+import { clamp01, smoothstep, smootherstep } from '../../../lib/math'
+import { getDesignScale } from '../../../lib/designScale'
 
-const clamp01 = (v) => Math.min(1, Math.max(0, v))
-const sm = (p) => {
-  const c = clamp01(p)
-  return c * c * (3 - 2 * c)
-}
-const sm5 = (x) => {
-  const c = clamp01(x)
-  return c * c * c * (c * (6 * c - 15) + 10)
-}
 const N = approachCards.length - 1
 const RUNWAY = 3600 // design px of scrolling
 
@@ -61,7 +54,7 @@ export default function ApproachScene() {
 
     const frame = () => {
       raf = 0
-      const u = parseFloat(getComputedStyle(document.querySelector('#root > div')).fontSize) / 16
+      const u = getDesignScale()
       const sr = sec.getBoundingClientRect()
       const tr = stage.getBoundingClientRect()
       const Hd = tr.height / u
@@ -82,8 +75,8 @@ export default function ApproachScene() {
       const c = Math.max(0, cur - 1)
       const n = Math.min(N, Math.floor(c))
       const f = c - n
-      const pe = n + sm((f - 0.1) / 0.8)
-      const spin = (now / 1000) * 14 + sm(q) * 200
+      const pe = n + smoothstep((f - 0.1) / 0.8)
+      const spin = (now / 1000) * 14 + smoothstep(q) * 200
 
       cards.forEach((el, i) => {
         if (!el) return
@@ -105,7 +98,7 @@ export default function ApproachScene() {
         const dim = el.querySelector('[data-dim]')
         const h = el.querySelector('[data-h]')
         if (q < 1) {
-          const e = sm5((q - (N - i) * 0.07) / 0.79)
+          const e = smootherstep((q - (N - i) * 0.07) / 0.79)
           const th = ((((i * 90 + spin + 180) % 360) + 360) % 360) - 180
           const sr_ = 0.4
           const R = 380 * (1 - e)

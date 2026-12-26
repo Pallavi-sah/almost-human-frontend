@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { heroCards } from '../../../data/hero'
+import { clamp, easeInOutCubic, easeOutCubic, lerp } from '../../../lib/math'
+import { getDesignScale } from '../../../lib/designScale'
 
 // design values for a 1440 px wide page; `u` scales them to the current layout
 const CARD_H = 120
@@ -16,15 +18,11 @@ const PAUSE = 0.15
 const SPIN_IN = -60
 const START_DELAY = 500
 
-const lerp = (a, b, t) => a + (b - a) * t
-const clamp = (v, a, b) => Math.min(b, Math.max(a, v))
-const eio = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
-const sm = (a, b, x) => {
+const smoothBetween = (a, b, x) => {
   const t = clamp((x - a) / (b - a), 0, 1)
   return t * t * (3 - 2 * t)
 }
-const eo = (t) => 1 - Math.pow(1 - t, 3)
-const wrap = (a) => ((((a + 180) % 360) + 360) % 360) - 180
+const wrapDegrees = (a) => ((((a + 180) % 360) + 360) % 360) - 180
 
 /**
  * Case-study cards on a slowly turning 3D cylinder. The cards glide in as a flat line,
@@ -60,14 +58,14 @@ export default function HeroShowcase({ heroRef, mobile }) {
 
     const fit = () => {
       // desktop: 1em of the hero is 16 design px scaled, so derive the scale from its font size
-      u = mobile ? Math.min(1, (stage.clientWidth || 375) / 1440 * 2.1) : parseFloat(getComputedStyle(hero).fontSize) / 16
+      u = mobile ? Math.min(1, (stage.clientWidth || 375) / 1440 * 2.1) : getDesignScale()
       const ch = (mobile ? CARD_H_M : CARD_H) * u
       const w = ch * AR
       const gap = GAP * u
       const L = N * (w + gap)
       R = L / (2 * Math.PI)
       base = cards.map((_, i) => (((i * (w + gap)) / R) * 180) / Math.PI)
-      const ord = cards.map((_, i) => i).sort((a, b) => wrap(base[b]) - wrap(base[a]))
+      const ord = cards.map((_, i) => i).sort((a, b) => wrapDegrees(base[b]) - wrapDegrees(base[a]))
       ord.forEach((ci, i) => {
         rank[ci] = i
       })
@@ -89,21 +87,21 @@ export default function HeroShowcase({ heroRef, mobile }) {
       const deg = (phi * 180) / Math.PI
       const far = (1 - cs) / 2
       const flip = cs < 0 ? 180 : 0 // far cards face the viewer from the inside
-      const b = sm(0.3, 0.95, far) * Math.min(1, w * 1.4)
+      const b = smoothBetween(0.3, 0.95, far) * Math.min(1, w * 1.4)
       c.style.transform = `translate3d(${x.toFixed(1)}px, 0, ${z.toFixed(1)}px) rotateY(${(deg + flip).toFixed(2)}deg) translate(-50%, -50%)`
       const back = 0.05 + 0.25 * Math.pow(clamp(Math.abs(x) / (R * 0.9), 0, 1), 1.3)
       c.style.opacity = (alpha * lerp(1, back, b)).toFixed(3)
     }
 
     const pose = (t) => {
-      const w = eio(clamp((t - T_CURL) / CURL, 0, 1))
+      const w = easeInOutCubic(clamp((t - T_CURL) / CURL, 0, 1))
       belt.style.transform = `translate3d(0, ${(mouse.y * 8 * u).toFixed(1)}px, 0) rotateX(${(-(TILT + mouse.y * 3) * w).toFixed(2)}deg)`
       const half = Math.PI * R
       for (let i = 0; i < N; i++) {
         const lineT = clamp((t - rank[i] * STAG * 0.5) / ENTER, 0, 1)
         const a = base[i] + spin + mouse.x * 7 + SPIN_IN * (1 - w)
-        const s = clamp((wrap(a) * Math.PI * R) / 180, -half, half)
-        place(cards[i], s, w, (1 - eo(lineT)) * 1900 * u, clamp(lineT * 2.4, 0, 1))
+        const s = clamp((wrapDegrees(a) * Math.PI * R) / 180, -half, half)
+        place(cards[i], s, w, (1 - easeOutCubic(lineT)) * 1900 * u, clamp(lineT * 2.4, 0, 1))
       }
     }
 

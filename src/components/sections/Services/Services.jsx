@@ -3,27 +3,21 @@ import FlipCard from './FlipCard'
 import ServicesStatic from './ServicesStatic'
 import terminalHtml from '../../../data/terminalHtml'
 import { flowWords, serviceImages, services } from '../../../data/services'
-import useMediaQuery from '../../../hooks/useMediaQuery'
+import useIsDesktop from '../../../hooks/useIsDesktop'
+import { clamp, easeInOutCubic, easeOutCubic, easeSine, smootherstep } from '../../../lib/math'
+import { getDesignScale } from '../../../lib/designScale'
 
-const N = services.length
+const N = services.length // number of services
 const DW = 1 // extra step the code and card stay
 const SV0 = 2 // stop where the first service is open
 const MAXPS = SV0 + N - 1
 const STEP = 700 // design px of scrolling for one stop
 
-const clamp = (v, a, b) => Math.min(b, Math.max(a, v))
-const eio = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
-const ex = (a, b, x) => eio(clamp((x - a) / (b - a), 0, 1))
-const sm3 = (a, b, x) => {
+const easedBetween = (a, b, x) => easeInOutCubic(clamp((x - a) / (b - a), 0, 1))
+const smoothBetween = (a, b, x) => {
   const t = clamp((x - a) / (b - a), 0, 1)
   return t * t * (3 - 2 * t)
 }
-const sm5 = (t) => {
-  const c = clamp(t, 0, 1)
-  return c * c * c * (c * (6 * c - 15) + 10)
-}
-const ez = (t) => 0.5 - 0.5 * Math.cos(Math.PI * clamp(t, 0, 1))
-const eo3 = (t) => 1 - Math.pow(1 - t, 3)
 
 /**
  * Pinned scene driven by scroll: the terminal types itself while the section rolls over the hero, the card lands,
@@ -112,17 +106,17 @@ function ServicesScene() {
       const o = clamp(ps - SV0, 0, N - 1)
       const q = clamp(ps + DW, 0, DW) / DW
 
-      typeTo(0.32 * clamp((roll - 0.1) / 0.9, 0, 1) + 0.68 * ex(0, 1, q))
+      typeTo(0.32 * clamp((roll - 0.1) / 0.9, 0, 1) + 0.68 * easedBetween(0, 1, q))
 
       // scene A -> B: the code fades, the card rises and tilts, the title is written below
-      const b = ez(uu)
-      code.style.opacity = (1 - ez(clamp(uu / 0.6, 0, 1))).toFixed(3)
+      const b = easeSine(uu)
+      code.style.opacity = (1 - easeSine(clamp(uu / 0.6, 0, 1))).toFixed(3)
       code.style.transform = `translate3d(0, ${px(-b * 40)}, 0)`
-      const e = eo3(clamp(entry, 0, 1))
+      const e = easeOutCubic(clamp(entry, 0, 1))
       const vC = clamp(ps - 1, 0, 1)
-      const cx = ez(vC)
+      const cx = easeSine(vC)
       const fy = (1 - e) * 170 - b * (Hs * 0.6) - cx * (Hs * 0.55)
-      flip.style.opacity = (e * (1 - ez(clamp((vC - 0.05) / 0.3, 0, 1)))).toFixed(3)
+      flip.style.opacity = (e * (1 - easeSine(clamp((vC - 0.05) / 0.3, 0, 1)))).toFixed(3)
       flip.style.transform = `translate3d(${px(-15 * b)}, ${px(fy)}, 0) rotate(${((1 - e) * 9 - b * 15.4 - cx * 4).toFixed(2)}deg) scale(${(0.94 + 0.06 * e).toFixed(3)})`
       flip.style.pointerEvents = e > 0.6 && uu < 0.05 ? 'auto' : 'none'
 
@@ -131,24 +125,24 @@ function ServicesScene() {
       const ty0 = Hs / 2 + 170 - 139.5
       const ey0 = Hs / 2 + 35 - 47
       words.forEach((w, i) => {
-        const inn = 1 - ez(clamp((uu - (0.24 + i * 0.12)) / 0.34, 0, 1))
-        const out = ez(clamp((vC - i * 0.07) / 0.3, 0, 1))
+        const inn = 1 - easeSine(clamp((uu - (0.24 + i * 0.12)) / 0.34, 0, 1))
+        const out = easeSine(clamp((vC - i * 0.07) / 0.3, 0, 1))
         w.style.transform = `translate3d(0, ${(inn * 170 - out * 150).toFixed(1)}%, 0)`
       })
       arrows.forEach((a, i) => {
-        const k = ez(clamp((uu - (0.34 + i * 0.12)) / 0.3, 0, 1)) * (1 - ez(clamp((vC - 0.03 - i * 0.07) / 0.22, 0, 1)))
+        const k = easeSine(clamp((uu - (0.34 + i * 0.12)) / 0.3, 0, 1)) * (1 - easeSine(clamp((vC - 0.03 - i * 0.07) / 0.22, 0, 1)))
         a.style.opacity = k.toFixed(3)
         a.style.transform = `scaleX(${k.toFixed(3)})`
       })
       flow.style.opacity = uu > 0 && vC < 0.98 ? '1' : '0'
       flow.style.transform = `translate3d(0, ${px(ty0)}, 0) scale(1.159)`
-      eye.style.opacity = (ez(clamp((uu - 0.18) / 0.3, 0, 1)) * (1 - ez(clamp(vC / 0.25, 0, 1)))).toFixed(3)
-      eye.style.transform = `translate3d(0, ${px(ey0 - ez(clamp(vC / 0.3, 0, 1)) * 18)}, 0)`
+      eye.style.opacity = (easeSine(clamp((uu - 0.18) / 0.3, 0, 1)) * (1 - easeSine(clamp(vC / 0.25, 0, 1)))).toFixed(3)
+      eye.style.transform = `translate3d(0, ${px(ey0 - easeSine(clamp(vC / 0.3, 0, 1)) * 18)}, 0)`
 
       // where every panel sits for the current "open" position
       const ow = W - 140 * N
       const f = Math.min(N - 2, Math.floor(o))
-      const tt = sm5(o - f)
+      const tt = smootherstep(o - f)
       const g = f + 1
       const wf = ow - (ow - 140) * tt
       const wg = 140 + (ow - 140) * tt
@@ -170,10 +164,10 @@ function ServicesScene() {
       }
 
       // scene B -> C: the services open like a curtain from the middle of the screen
-      const open = ez(clamp((vC - 0.22) / 0.56, 0, 1))
+      const open = easeSine(clamp((vC - 0.22) / 0.56, 0, 1))
       const cut = `${((1 - open) * 50).toFixed(2)}%`
       const clip = open >= 1 ? 'none' : `inset(${cut} 0 ${cut} 0)`
-      const reveal = ez(clamp((vC - 0.5) / 0.45, 0, 1))
+      const reveal = easeSine(clamp((vC - 0.5) / 0.45, 0, 1))
 
       acc.style.height = px(accH)
       acc.style.clipPath = clip
@@ -187,28 +181,28 @@ function ServicesScene() {
         const op = p.querySelector('[data-open]')
         const col = p.querySelector('[data-col]')
         op.style.width = px(ow)
-        const wk = (a, c) => sm5(clamp((w - a) / (c - a), 0, 1))
+        const wk = (a, c) => smootherstep(clamp((w - a) / (c - a), 0, 1))
         op.style.opacity = (wk(0.62, 0.97) * reveal).toFixed(3)
         op.style.pointerEvents = w > 0.6 && reveal > 0.6 ? 'auto' : 'none'
         const hd = op.querySelector('[data-hd]')
         hd.style.top = px(accH * 0.1125)
-        hd.style.transform = `translate3d(0, ${px(Math.round((1 - Math.min(ez(clamp((vC - 0.5) / 0.4, 0, 1)), wk(0.55, 0.95))) * 30))}, 0)`
+        hd.style.transform = `translate3d(0, ${px(Math.round((1 - Math.min(easeSine(clamp((vC - 0.5) / 0.4, 0, 1)), wk(0.55, 0.95))) * 30))}, 0)`
         const rows = op.querySelectorAll('li')
         rows.forEach((li, r) => {
-          const k = Math.min(ez(clamp((vC - 0.58 - r * 0.06) / 0.3, 0, 1)), wk(0.58 + r * 0.05, 0.95 + r * 0.03))
+          const k = Math.min(easeSine(clamp((vC - 0.58 - r * 0.06) / 0.3, 0, 1)), wk(0.58 + r * 0.05, 0.95 + r * 0.03))
           li.style.opacity = k.toFixed(3)
           li.style.transform = k >= 1 ? 'none' : `translate3d(0, ${px(Math.round((1 - k) * 22))}, 0)`
           const rh = Math.floor(rowsArea / rows.length)
           li.style.height = px(r === rows.length - 1 ? rowsArea - rh * (rows.length - 1) : rh)
         })
-        const tk = ez(clamp((vC - 0.55 - i * 0.06) / 0.3, 0, 1))
-        col.style.opacity = ((1 - sm3(0, 0.5, w)) * tk).toFixed(3)
+        const tk = easeSine(clamp((vC - 0.55 - i * 0.06) / 0.3, 0, 1))
+        col.style.opacity = ((1 - smoothBetween(0, 0.5, w)) * tk).toFixed(3)
         col.style.transform = tk >= 1 ? 'none' : `translate3d(0, ${px(Math.round((1 - tk) * 40))}, 0)`
         col.style.pointerEvents = w < 0.5 && tk > 0.6 ? 'auto' : 'none'
       })
 
       // the picture strip beside the open panel cross-fades between services
-      const settle = 1 + 0.14 * (1 - ez(clamp((vC - 0.25) / 0.7, 0, 1)))
+      const settle = 1 + 0.14 * (1 - easeSine(clamp((vC - 0.25) / 0.7, 0, 1)))
       card.style.transform = `translate3d(${px(left[f] + wf + tt * wg)}, ${px(Hs - accH)}, 0)`
       card.style.width = px(140)
       card.style.height = px(accH)
@@ -216,7 +210,7 @@ function ServicesScene() {
       card.style.opacity = open > 0 ? '1' : '0'
       images.forEach((im, i) => {
         const d = o - i
-        im.style.opacity = sm5(clamp(1 - Math.abs(d), 0, 1)).toFixed(3)
+        im.style.opacity = smootherstep(clamp(1 - Math.abs(d), 0, 1)).toFixed(3)
         im.style.transform = `translate3d(0, ${px(d * -26)}, 0) scale(${(settle * 1.04).toFixed(4)})`
       })
     }
@@ -225,7 +219,7 @@ function ServicesScene() {
       raf = 0
       const dt = Math.min(0.05, (now - (last || now)) / 1000)
       last = now
-      const u = parseFloat(getComputedStyle(root.querySelector('#root > div')).fontSize) / 16
+      const u = getDesignScale()
       const navH = 56 * u
       const sr = sec.getBoundingClientRect()
       const sh = stage.getBoundingClientRect()
@@ -381,6 +375,6 @@ function ServicesScene() {
 }
 
 export default function Services() {
-  const isDesktop = useMediaQuery('(min-width: 73.8125rem)')
+  const isDesktop = useIsDesktop()
   return isDesktop ? <ServicesScene /> : <ServicesStatic />
 }

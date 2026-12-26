@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { codeFull, codeTall, ringDots, ringLabels, stagePanels } from '../../../data/lifecycleScene'
+import { clamp01, createFollower, smoothstep } from '../../../lib/math'
+import { getDesignScale } from '../../../lib/designScale'
 
 const REV = 2600 // design px of scrolling for the reveal, then one stage per STEP
 const STEP = 700
@@ -8,23 +10,8 @@ const CX = 334.46
 const CY = 417.36
 const RR = 173.7
 
-const clamp01 = (v) => Math.min(1, Math.max(0, v))
-const sm = (p) => {
-  const c = clamp01(p)
-  return c * c * (3 - 2 * c)
-}
 const norm = (a) => ((a + 540) % 360) - 180
 const lines = ['We work at every', 'stage, from a faint', 'signal to a product', 'people can’t do', 'without.']
-const follower = (rate) => {
-  let last = 0
-  return (cur, tgt) => {
-    const now = performance.now()
-    const gap = last ? (now - last) / 1000 : 0
-    const dt = gap > 0 && gap < 0.1 ? gap : 1 / 60
-    last = now
-    return cur + (tgt - cur) * (1 - Math.exp(-dt * rate))
-  }
-}
 
 // terminal colour themes (Catppuccin) used by the two code panels
 const themes = {
@@ -79,8 +66,8 @@ export default function LifecycleScene() {
     let w6 = 0
     let w6Start = 0
     let raf = 0
-    const follow6 = follower(9)
-    const followSt = follower(9)
+    const follow6 = createFollower(9)
+    const followSt = createFollower(9)
     const mixc = (t) => {
       const v = Math.round(0x38 + (0xff - 0x38) * t)
       return `rgb(${v},${v},${v})`
@@ -117,7 +104,7 @@ export default function LifecycleScene() {
 
     const frame = () => {
       raf = 0
-      const u = parseFloat(getComputedStyle(document.querySelector('#root > div')).fontSize) / 16
+      const u = getDesignScale()
       const sr = sec.getBoundingClientRect()
       const tr = stage.getBoundingClientRect()
       const scrolled = (tr.top - sr.top) / u
@@ -143,16 +130,16 @@ export default function LifecycleScene() {
       if (Math.abs(goalSt - curSt) < 0.0005) curSt = goalSt
       const n = Math.min(N6, Math.floor(curSt))
       const fr = curSt - n
-      const pe = n >= N6 ? N6 : n + sm((fr - 0.18) / 0.64)
+      const pe = n >= N6 ? N6 : n + smoothstep((fr - 0.18) / 0.64)
 
-      const e67 = sm(cur / 0.26)
-      const g67 = sm((cur - 0.24) / 0.34)
+      const e67 = smoothstep(cur / 0.26)
+      const g67 = smoothstep((cur - 0.24) / 0.34)
       const set = (k, v) => stage.style.setProperty(k, v.toFixed(4))
-      set('--r1', sm((cur - 0.52) / 0.22))
-      set('--r2', sm((cur - 0.58) / 0.22))
-      set('--r3', sm((cur - 0.62) / 0.24))
-      set('--r4', sm((cur - 0.7) / 0.24))
-      set('--r5', sm((cur - 0.78) / 0.22))
+      set('--r1', smoothstep((cur - 0.52) / 0.22))
+      set('--r2', smoothstep((cur - 0.58) / 0.22))
+      set('--r3', smoothstep((cur - 0.62) / 0.24))
+      set('--r4', smoothstep((cur - 0.7) / 0.24))
+      set('--r5', smoothstep((cur - 0.78) / 0.22))
 
       panel.style.clipPath = `inset(${(840 * (1 - w6)).toFixed(1)}px ${(148 * (1 - e67)).toFixed(1)}px 0 ${(600 * (1 - e67)).toFixed(1)}px)`
       left.style.opacity = Math.max(0, 1 - e67 * 1.6).toFixed(3)

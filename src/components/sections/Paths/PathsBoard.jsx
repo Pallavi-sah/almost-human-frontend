@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { paths } from '../../../data/approach'
+import { getDesignScale } from '../../../lib/designScale'
 
 const NS = 'http://www.w3.org/2000/svg'
 const R = 24
@@ -146,7 +147,7 @@ export default function PathsBoard() {
     const t0 = performance.now()
 
     const slab = () => {
-      const u = parseFloat(getComputedStyle(document.querySelector('#root > div')).fontSize) / 16
+      const u = getDesignScale()
       const sr = sec.getBoundingClientRect()
       const tr = stage.getBoundingClientRect()
       const H = tr.height / u

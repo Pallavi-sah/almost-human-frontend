@@ -1,7 +1,7 @@
 import Reveal from '../../ui/Reveal'
 import { paths } from '../../../data/approach'
 import PathsBoard from './PathsBoard'
-import useMediaQuery from '../../../hooks/useMediaQuery'
+import useIsDesktop from '../../../hooks/useIsDesktop'
 
 // small preview cards floating around the headline, in 1440-wide design pixels
 const minis = [
@@ -52,7 +52,7 @@ function Mini({ label, x, y, img, badges, growth }) {
 function PathsStatic() {
   return (
     <section id="work" className="relative z-[2] overflow-hidden bg-ink text-white">
-      <div className="relative mx-auto flex flex-col gap-4 px-5 py-16 desk:block desk:h-[72em] desk:w-[90em] desk:p-0 desk:pt-[2em]">
+      <div className="relative mx-auto flex flex-col gap-4 px-5 md:px-10 py-16 desk:block desk:h-[72em] desk:w-[90em] desk:p-0 desk:pt-[2em]">
         <div className="relative hidden desk:block" aria-hidden="true">
           {minis.map((m) => (
             <Mini key={m.label} {...m} />
@@ -97,6 +97,6 @@ function PathsStatic() {
 }
 
 export default function Paths() {
-  const isDesktop = useMediaQuery('(min-width: 73.8125rem)')
+  const isDesktop = useIsDesktop()
   return isDesktop ? <PathsBoard /> : <PathsStatic />
 }

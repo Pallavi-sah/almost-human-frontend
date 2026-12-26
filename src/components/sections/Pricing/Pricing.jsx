@@ -54,7 +54,7 @@ function Group({ group }) {
 export default function Pricing() {
   return (
     <section id="pricing" className="relative z-[6] bg-page text-charcoal shadow-[0_-40px_100px_rgba(0,0,0,.14)] desk:-mt-[max(46em,calc(100vh-3.5em))]">
-      <div className="mx-auto px-5 py-16 desk:px-[5em] desk:py-[7em]">
+      <div className="mx-auto px-5 md:px-10 py-16 desk:px-[5em] desk:py-[7em]">
         <p className="t m-0 font-label text-sm uppercase">[ Pricing ]</p>
         <h2 className="m-0 mt-6 font-display text-[1.875rem] font-semibold uppercase leading-[1.2] tracking-[0.02em] [font-stretch:125%] desk:text-[2.25em]">
           <span className="t">Priced up front.</span>

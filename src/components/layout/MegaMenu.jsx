@@ -21,7 +21,7 @@ export default function MegaMenu({ id, open, columns, all }) {
           className="bg-ink desk:border-b desk:border-r desk:border-line desk:bg-white desk:last:border-r-0"
         >
           {col.heading && (
-            <p className="m-0 flex h-11 items-center border-y border-slate bg-[#2a2a2a] px-5 text-[0.6875rem] font-medium uppercase leading-4 tracking-[0.06em] text-white/50 desk:h-[3.5em] desk:border-x-0 desk:border-t-0 desk:border-line desk:bg-transparent desk:px-[2.5em] desk:text-[0.75em] desk:tracking-[0.02em] desk:text-charcoal/50">
+            <p className="m-0 flex h-11 items-center border-y border-slate bg-[#2a2a2a] px-5 md:px-10 text-[0.6875rem] font-medium uppercase leading-4 tracking-[0.06em] text-white/50 desk:h-[3.5em] desk:border-x-0 desk:border-t-0 desk:border-line desk:bg-transparent desk:px-[2.5em] desk:text-[0.75em] desk:tracking-[0.02em] desk:text-charcoal/50">
               {col.heading}
             </p>
           )}
@@ -29,7 +29,7 @@ export default function MegaMenu({ id, open, columns, all }) {
             <a
               key={label}
               href="#"
-              className="flex h-14 items-center border-b border-slate px-5 text-base text-white desk:h-[4.5em] desk:border-line desk:px-[2.5em] desk:text-[1em] desk:text-charcoal desk:last:border-b-0 desk:hover:underline desk:hover:decoration-1 desk:hover:underline-offset-[6px]"
+              className="flex h-14 items-center border-b border-slate px-5 md:px-10 text-base text-white desk:h-[4.5em] desk:border-line desk:px-[2.5em] desk:text-[1em] desk:text-charcoal desk:last:border-b-0 desk:hover:underline desk:hover:decoration-1 desk:hover:underline-offset-[6px]"
             >
               {label}
             </a>

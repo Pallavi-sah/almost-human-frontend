@@ -1,7 +1,7 @@
 import Reveal from '../../ui/Reveal'
 import { approachCards, toolIcons } from '../../../data/approach'
 import ApproachScene from './ApproachScene'
-import useMediaQuery from '../../../hooks/useMediaQuery'
+import useIsDesktop from '../../../hooks/useIsDesktop'
 
 function ToolsMarquee() {
   const set = (
@@ -28,7 +28,7 @@ function ToolsMarquee() {
 function ApproachStatic() {
   return (
     <section id="approach" className="relative z-[3] bg-ink text-white">
-      <div className="mx-auto px-5 pb-16 pt-16 desk:px-0 desk:pt-[9.375em]">
+      <div className="mx-auto px-5 md:px-10 pb-16 pt-16 desk:px-0 desk:pt-[9.375em]">
         <div className="mx-auto desk:w-[59.0625em]">
           <h2 className="m-0 font-display text-[1.875rem] font-semibold uppercase leading-[1.1] tracking-[0.02em] [font-stretch:125%] text-white desk:text-[3.25em] desk:leading-[1.0769em]">
             <span className="t">Our approach</span>
@@ -67,6 +67,6 @@ function ApproachStatic() {
 }
 
 export default function Approach() {
-  const isDesktop = useMediaQuery('(min-width: 73.8125rem)')
+  const isDesktop = useIsDesktop()
   return isDesktop ? <ApproachScene /> : <ApproachStatic />
 }

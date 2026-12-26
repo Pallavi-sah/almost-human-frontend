@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { cities, team } from '../../../data/about'
+import { clamp01, smoothstep } from '../../../lib/math'
+import { getDesignScale } from '../../../lib/designScale'
 
 const W = 1168
 const H = 1099
@@ -14,11 +16,6 @@ const SPIN = 8 // degrees a second
 const TIPS = [[-180, 60], [-150, 34], [-125, 28], [-100, 22], [-70, 12], [-30, 4], [15, 0], [33, 24], [55, 18], [70, 8], [104, 18], [115, 32], [130, 22], [139.6, 14], [155, 35], [175, 62], [180, 60]]
 const RW = 2000
 
-const clamp01 = (v) => Math.min(1, Math.max(0, v))
-const sm = (p) => {
-  const c = clamp01(p)
-  return c * c * (3 - 2 * c)
-}
 const tipAt = (lon) => {
   const l = ((((lon + 180) % 360) + 360) % 360) - 180
   let i = 0
@@ -205,8 +202,7 @@ export default function AboutScene() {
       place(lc, c, s, t)
     }
 
-    const scale = () => parseFloat(getComputedStyle(document.querySelector('#root > div')).fontSize) / 16
-    let run = false
+        let run = false
     let acc = 0
     let last = 0
     let raf = 0
@@ -215,7 +211,7 @@ export default function AboutScene() {
       if (!run) return
       acc += (now - last) / 1000
       last = now
-      frame(acc, scale())
+      frame(acc, getDesignScale())
       raf = requestAnimationFrame(loop)
     }
     const io = new IntersectionObserver(
@@ -229,7 +225,7 @@ export default function AboutScene() {
       { threshold: 0.01 },
     )
     io.observe(globe)
-    frame(0, scale())
+    frame(0, getDesignScale())
 
     // scroll: heading lifts away, globe zooms in, white turns dark
     let tg = 0
@@ -238,7 +234,7 @@ export default function AboutScene() {
     let lastF = 0
     const loop2 = () => {
       rf = 0
-      const u = scale()
+      const u = getDesignScale()
       world.style.transform = `translate3d(0, 0, 0) scale(${u.toFixed(4)})`
       const sr = sec.getBoundingClientRect()
       const tr = stage.getBoundingClientRect()
@@ -250,13 +246,13 @@ export default function AboutScene() {
       lastF = now
       cu = cu < 0 ? tg : cu + (tg - cu) * (1 - Math.exp(-dt * 9))
       if (Math.abs(tg - cu) < 0.0005) cu = tg
-      const z = sm((cu - 0.04) / 0.52)
+      const z = smoothstep((cu - 0.04) / 0.52)
       abtZ = z
-      top.style.opacity = (1 - sm(cu / 0.2)).toFixed(4)
-      top.style.transform = `translateY(${(sm(cu / 0.2) * -90).toFixed(1)}px)`
+      top.style.opacity = (1 - smoothstep(cu / 0.2)).toFixed(4)
+      top.style.transform = `translateY(${(smoothstep(cu / 0.2) * -90).toFixed(1)}px)`
       top.style.visibility = cu > 0.22 ? 'hidden' : ''
       gz.style.transform = `scale(${(1 + 2.8 * z).toFixed(4)})`
-      dark.style.opacity = sm((cu - 0.5) / 0.2).toFixed(4)
+      dark.style.opacity = smoothstep((cu - 0.5) / 0.2).toFixed(4)
       if (cu !== tg) rf = requestAnimationFrame(loop2)
     }
     const kick2 = () => {

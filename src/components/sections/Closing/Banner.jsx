@@ -1,8 +1,8 @@
 import BriefBanner from './BriefBanner'
 import { CtaBannerStatic } from './CtaBanner'
-import useMediaQuery from '../../../hooks/useMediaQuery'
+import useIsDesktop from '../../../hooks/useIsDesktop'
 
 export default function Banner() {
-  const isDesktop = useMediaQuery('(min-width: 73.8125rem)')
+  const isDesktop = useIsDesktop()
   return isDesktop ? <BriefBanner /> : <CtaBannerStatic />
 }

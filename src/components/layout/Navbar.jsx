@@ -3,14 +3,14 @@ import MegaMenu from './MegaMenu'
 import Pill from '../ui/Pill'
 import LiveDot from '../ui/LiveDot'
 import useNavTone from '../../hooks/useNavTone'
-import useMediaQuery from '../../hooks/useMediaQuery'
+import useIsDesktop from '../../hooks/useIsDesktop'
 import { CALL_URL, industriesMenu, navItems, servicesMenu, solutionsMenu } from '../../data/nav'
 
 const menus = { services: servicesMenu, solutions: solutionsMenu, industries: industriesMenu }
 
 export default function Navbar() {
   const ref = useRef(null)
-  const isDesktop = useMediaQuery('(min-width: 73.8125rem)')
+  const isDesktop = useIsDesktop()
   const tone = useNavTone(ref, isDesktop ? 72 / 56 : 1)
   const [drawer, setDrawer] = useState(false)
   const [openMenu, setOpenMenu] = useState(null)
@@ -77,7 +77,7 @@ export default function Navbar() {
           const menu = menus[item.menu]
           const open = openMenu === item.menu
           const itemCls =
-            'group/item flex h-[60px] w-full items-center justify-between gap-1 border-0 bg-white px-5 text-lg font-medium text-charcoal hover:bg-page desk:h-[4.5em] desk:w-auto desk:justify-center desk:bg-transparent desk:p-[1.25em] desk:text-[0.875em] desk:leading-6 desk:text-[inherit] desk:hover:bg-transparent whitespace-nowrap'
+            'group/item flex h-[60px] w-full items-center justify-between gap-1 border-0 bg-white px-5 md:px-10 text-lg font-medium text-charcoal hover:bg-page desk:h-[4.5em] desk:w-auto desk:justify-center desk:bg-transparent desk:p-[1.25em] desk:text-[0.875em] desk:leading-6 desk:text-[inherit] desk:hover:bg-transparent whitespace-nowrap'
           const label = (
             <span className="t underline-offset-[7px] decoration-1 desk:group-hover/item:underline desk:group-hover/dd:underline desk:group-focus-within/dd:underline">
               {item.label}
